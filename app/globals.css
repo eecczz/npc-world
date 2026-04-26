@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fdf7f2;
+  --foreground: #3b3441;
+
+  --pastel-peach: #ffe8d9;
+  --pastel-rose:  #ffd6e0;
+  --pastel-lilac: #e5d4ff;
+  --pastel-sky:   #d6ecff;
+  --pastel-mint:  #d6f5e1;
+  --pastel-cream: #fff4d6;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-pastel-peach: var(--pastel-peach);
+  --color-pastel-rose:  var(--pastel-rose);
+  --color-pastel-lilac: var(--pastel-lilac);
+  --color-pastel-sky:   var(--pastel-sky);
+  --color-pastel-mint:  var(--pastel-mint);
+  --color-pastel-cream: var(--pastel-cream);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1d1822;
+    --foreground: #f4eef7;
   }
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at 20% 10%, var(--pastel-peach) 0%, transparent 45%),
+    radial-gradient(circle at 80% 20%, var(--pastel-lilac) 0%, transparent 50%),
+    radial-gradient(circle at 50% 90%, var(--pastel-sky)  0%, transparent 55%),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
 }
